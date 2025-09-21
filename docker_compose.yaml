@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  database:
+    image: neo4j:2025.08.0
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/development
+    volumes:
+      - ./local_development_database/data:/data
+      - ./local_development_database/logs:/logs
+      - ./local_development_database/plugins:/plugins
+    restart: always
